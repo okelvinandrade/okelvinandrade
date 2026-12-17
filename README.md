@@ -17,6 +17,9 @@
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/pt/dark/title-principles.svg"><img alt="Como trabalho" src="profile/pt/light/title-principles.svg" width="100%"></picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/pt/dark/principles.svg"><img alt="Como trabalho. Negócio antes da ferramenta: primeiro o gargalo, depois a tecnologia. Ponte entre áreas: comercial e financeiro viram requisito de sistema. Autodidata: ferramenta nova adotada rápido, e em produção." src="profile/pt/light/principles.svg" width="100%"></picture>
 
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/pt/dark/title-activity.svg"><img alt="Atividade" src="profile/pt/light/title-activity.svg" width="100%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/pt/dark/activity.svg"><img alt="Calendário de contribuições dos últimos 12 meses, total de 1415." src="profile/pt/light/activity.svg" width="100%"></picture>
+
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/pt/dark/title-contact.svg"><img alt="Contato" src="profile/pt/light/title-contact.svg" width="100%"></picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/pt/dark/contact.svg"><img alt="Nenhum lead sem resposta. Fundador da Flunx." src="profile/pt/light/contact.svg" width="100%"></picture>
 
