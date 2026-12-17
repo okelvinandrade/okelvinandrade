@@ -127,7 +127,7 @@ def main() -> None:
         "updated": datetime.now(timezone.utc).strftime("%Y-%m-%d"),
     }
     (ROOT / "stats.json").write_text(json.dumps(stats, separators=(",", ":")) + "\n")
-    for lang in ("pt", "en"):
+    for lang in ("pt", "en", "es"):
         for tname, theme in THEMES.items():
             out = ROOT / lang / tname
             out.mkdir(parents=True, exist_ok=True)
