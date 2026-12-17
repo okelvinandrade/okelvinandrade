@@ -1,0 +1,218 @@
+# Conteudo do perfil (PT e EN). Tudo que aparece nos SVGs e nos READMEs vem daqui.
+# Regra da casa: nada de metrica inventada. Numeros so se estiverem no curriculo.
+
+person:
+  name: Kelvin Andrade
+  handle: okelvinandrade
+  location: Goiânia, GO
+
+links:
+  site: https://flunx.com.br
+  mirale: https://mirale.flunx.com.br
+  whatsapp: https://wa.me/5562999302422
+  linkedin: https://www.linkedin.com/in/okelvinandrade
+  instagram: https://www.instagram.com/okelvinandrade
+  cv_pt_dark: cv/kelvin-andrade-curriculo-escuro.pdf
+  cv_pt_paper: cv/kelvin-andrade-curriculo-papel.pdf
+  cv_es_dark: cv/kelvin-andrade-curriculum-es-oscuro.pdf
+  cv_es_paper: cv/kelvin-andrade-curriculum-es-papel.pdf
+
+# A secao de atividade (calendario de contribuicoes) so aparece quando o total
+# dos ultimos 12 meses passar deste valor. Evita mostrar um calendario vazio.
+show_activity_min: 100
+
+pt:
+  readme_lang_switch: "English version: [README.en.md](README.en.md)"
+  header:
+    eyebrow_name: KELVIN ANDRADE
+    eyebrow_rest: IA NO ATENDIMENTO E NAS VENDAS
+    line1: Velocidade de máquina.
+    line2: Atendimento humanizado.
+    lede: >-
+      Implemento inteligência artificial nas empresas para que nenhum cliente
+      fique sem resposta: atendimento, vendas, agendamento e follow-up no
+      WhatsApp, 24 horas por dia, conectados à operação e aos números do negócio.
+    alt: "Kelvin Andrade, IA no atendimento e nas vendas. Velocidade de máquina. Atendimento humanizado. Implemento inteligência artificial nas empresas para que nenhum cliente fique sem resposta."
+  facts:
+    items:
+      - {n: "7", unit: anos, label: "em marketing digital, tráfego pago e posicionamento de empresas"}
+      - {n: "5", unit: anos, label: "em vendas consultivas, do primeiro contato ao fechamento"}
+      - {n: "2", unit: empresas, label: "Flunx, como fundador, e Luuvi Tecnologia, como sócio", accent: true}
+    alt: "7 anos em marketing digital, 5 anos em vendas consultivas, 2 empresas: Flunx como fundador e Luuvi Tecnologia como sócio."
+  sections:
+    products: {title: Produtos}
+    registro: {title: Registro}
+    stack: {title: Competências}
+    principles: {title: Como trabalho}
+    activity: {title: Atividade}
+    contact: {title: Contato}
+  products:
+    - id: flunx
+      name: Flunx
+      tag: IA + WHATSAPP
+      text: Agentes de IA no WhatsApp que atendem, vendem, agendam e fazem follow-up para pequenas e médias empresas.
+      cta: flunx.com.br
+      url: https://flunx.com.br
+    - id: mirale
+      name: Mirale e Navalhos
+      tag: SAAS
+      text: Gestão para salões, estética e barbearias. Agendamento, profissionais e comissões, serviços e produtos, financeiro.
+      cta: mirale.flunx.com.br
+      url: https://mirale.flunx.com.br
+    - id: luuvi
+      name: Luuvi Tecnologia
+      tag: ERP + BPO
+      text: Gestão financeira e operacional para PMEs. Contas a pagar e receber, fluxo de caixa, DRE, notas fiscais e PDV.
+      cta: Sócio-administrador
+      url: null
+    - id: meta
+      name: Atendimento no WhatsApp
+      tag: INFRA
+      text: Integração pela API oficial da Meta. Webhooks, filas e eventos, deduplicação de mensagens, retentativas e reprocessamento.
+      cta: Sob medida
+      url: null
+  registro:
+    head: REGISTRO · 001
+    badge: "[DADOS DE EXEMPLO]"
+    title: Pediu o preço do clareamento num domingo.
+    subtitle: Clínica odontológica · Goiânia
+    lead_label: LEAD CHAMOU
+    reply_label: RESPONDIDO
+    time: "23:47"
+    notes:
+      - {dim: "Valor da tabela,", bright: "não inventado."}
+      - {dim: "Avaliação marcada para segunda, 9h.", bright: ""}
+      - {dim: "Recepção avisada", bright: "com o histórico da conversa."}
+    alt: "Registro 001, dados de exemplo. Lead de uma clínica odontológica em Goiânia pediu o preço do clareamento num domingo às 23:47 e foi respondido às 23:47, com valor da tabela, avaliação marcada para segunda às 9h e recepção avisada com o histórico da conversa."
+  stack:
+    groups:
+      - {k: A, title: IA e automação, items: [Agentes e assistentes de IA, Atendimento e follow-up automatizados, IA aplicada a processos da empresa, Integração de IA a sistemas e fluxos]}
+      - {k: B, title: Produto e sistemas, items: ["Product discovery, MVP e roadmap", "Regras de negócio, módulos e permissões", SaaS multiempresa e assinaturas, "ERP, CRM, PDV e agendamento"]}
+      - {k: C, title: Marketing e aquisição, items: [Tráfego pago e geração de leads, "Sites, landing pages e SEO local", Posicionamento e identidade verbal, Copywriting e propostas comerciais]}
+      - {k: D, title: Vendas e gestão, items: [Venda consultiva e negociação, "Funis, qualificação e reativação de leads", Canais de parceiros e comissionamento, "Fluxo de caixa, DRE e indicadores"]}
+    tools: [WhatsApp API oficial, BotConversa, Typebot, APIs e webhooks, Gateways de pagamento, Assinatura eletrônica, Meta Ads, Google Ads, TikTok Ads]
+    tools_label: FERRAMENTAS
+    alt: "Competências. A, IA e automação: agentes e assistentes de IA, atendimento e follow-up automatizados, IA aplicada a processos, integração de IA a sistemas. B, produto e sistemas: product discovery, MVP e roadmap, regras de negócio e permissões, SaaS multiempresa, ERP, CRM, PDV e agendamento. C, marketing e aquisição: tráfego pago, sites e SEO local, posicionamento, copywriting. D, vendas e gestão: venda consultiva, funis e reativação de leads, canais de parceiros, fluxo de caixa e DRE. Ferramentas: WhatsApp API oficial, BotConversa, Typebot, APIs e webhooks, gateways de pagamento, assinatura eletrônica, Meta Ads, Google Ads e TikTok Ads."
+  principles:
+    items:
+      - {t: "Negócio antes da ferramenta.", d: "Primeiro o gargalo, depois a tecnologia."}
+      - {t: "Ponte entre áreas.", d: "Comercial e financeiro viram requisito de sistema."}
+      - {t: "Autodidata.", d: "Ferramenta nova adotada rápido, e em produção."}
+    alt: "Como trabalho. Negócio antes da ferramenta: primeiro o gargalo, depois a tecnologia. Ponte entre áreas: comercial e financeiro viram requisito de sistema. Autodidata: ferramenta nova adotada rápido, e em produção."
+  activity:
+    label: CONTRIBUIÇÕES NOS ÚLTIMOS 12 MESES
+    updated: ATUALIZADO EM
+    alt_prefix: "Calendário de contribuições dos últimos 12 meses, total de"
+  contact:
+    phrase1: Nenhum lead
+    phrase2: sem resposta.
+    note: Fale comigo pelo WhatsApp, LinkedIn ou Instagram.
+    alt: "Nenhum lead sem resposta. Fundador da Flunx."
+    links:
+      whatsapp: WhatsApp
+      linkedin: LinkedIn
+      instagram: Instagram
+      site: Flunx
+      cv: Currículo (PDF)
+      cv_es: Currículum (ES)
+    cv_dark: escuro
+    cv_paper: papel
+  founder_of: Fundador da
+
+en:
+  readme_lang_switch: "Versão em português: [README.md](README.md)"
+  header:
+    eyebrow_name: KELVIN ANDRADE
+    eyebrow_rest: AI FOR CUSTOMER SERVICE AND SALES
+    line1: Machine speed.
+    line2: Human service.
+    lede: >-
+      I put artificial intelligence to work inside companies so that no customer
+      goes unanswered: support, sales, scheduling and follow-up on WhatsApp,
+      24 hours a day, connected to the operation and to the numbers of the business.
+    alt: "Kelvin Andrade, AI for customer service and sales. Machine speed. Human service. I put artificial intelligence to work inside companies so that no customer goes unanswered."
+  facts:
+    items:
+      - {n: "7", unit: years, label: "in digital marketing, paid traffic and company positioning"}
+      - {n: "5", unit: years, label: "in consultative sales, from first contact to closing"}
+      - {n: "2", unit: companies, label: "Flunx as founder, and Luuvi Tecnologia as partner", accent: true}
+    alt: "7 years in digital marketing, 5 years in consultative sales, 2 companies: Flunx as founder and Luuvi Tecnologia as partner."
+  sections:
+    products: {title: Products}
+    registro: {title: Record}
+    stack: {title: Skills}
+    principles: {title: How I work}
+    activity: {title: Activity}
+    contact: {title: Contact}
+  products:
+    - id: flunx
+      name: Flunx
+      tag: AI + WHATSAPP
+      text: AI agents on WhatsApp that answer, sell, schedule and follow up for small and mid-sized businesses.
+      cta: flunx.com.br
+      url: https://flunx.com.br
+    - id: mirale
+      name: Mirale and Navalhos
+      tag: SAAS
+      text: Management for salons, aesthetics clinics and barbershops. Scheduling, staff and commissions, services and products, finance.
+      cta: mirale.flunx.com.br
+      url: https://mirale.flunx.com.br
+    - id: luuvi
+      name: Luuvi Tecnologia
+      tag: ERP + BPO
+      text: Financial and operational management for SMBs. Payables and receivables, cash flow, P&L, invoices and POS.
+      cta: Managing partner
+      url: null
+    - id: meta
+      name: WhatsApp customer service
+      tag: INFRA
+      text: Integration through Meta's official API. Webhooks, queues and events, message deduplication, retries and reprocessing.
+      cta: Custom built
+      url: null
+  registro:
+    head: RECORD · 001
+    badge: "[SAMPLE DATA]"
+    title: Asked for teeth whitening prices on a Sunday.
+    subtitle: Dental clinic · Goiânia
+    lead_label: LEAD MESSAGED
+    reply_label: ANSWERED
+    time: "23:47"
+    notes:
+      - {dim: "List price,", bright: "not invented."}
+      - {dim: "Evaluation booked for Monday, 9 am.", bright: ""}
+      - {dim: "Front desk notified", bright: "with the conversation history."}
+    alt: "Record 001, sample data. A lead from a dental clinic in Goiânia asked for teeth whitening prices on a Sunday at 23:47 and was answered at 23:47, with the list price, an evaluation booked for Monday at 9 am and the front desk notified with the conversation history."
+  stack:
+    groups:
+      - {k: A, title: AI and automation, items: [AI agents and assistants, Automated service and follow-up, AI applied to business processes, AI integrated into systems and flows]}
+      - {k: B, title: Product and systems, items: ["Product discovery, MVP and roadmap", "Business rules, modules and permissions", Multi-tenant SaaS and subscriptions, "ERP, CRM, POS and scheduling"]}
+      - {k: C, title: Marketing and acquisition, items: [Paid traffic and lead generation, "Websites, landing pages and local SEO", Positioning and verbal identity, Copywriting and sales proposals]}
+      - {k: D, title: Sales and management, items: [Consultative selling and negotiation, "Funnels, qualification and lead reactivation", Partner channels and commissions, "Cash flow, P&L and KPIs"]}
+    tools: [WhatsApp official API, BotConversa, Typebot, APIs and webhooks, Payment gateways, E-signature, Meta Ads, Google Ads, TikTok Ads]
+    tools_label: TOOLS
+    alt: "Skills. A, AI and automation: AI agents and assistants, automated service and follow-up, AI applied to business processes, AI integrated into systems. B, product and systems: product discovery, MVP and roadmap, business rules and permissions, multi-tenant SaaS, ERP, CRM, POS and scheduling. C, marketing and acquisition: paid traffic, websites and local SEO, positioning, copywriting. D, sales and management: consultative selling, funnels and lead reactivation, partner channels, cash flow and P&L. Tools: WhatsApp official API, BotConversa, Typebot, APIs and webhooks, payment gateways, e-signature, Meta Ads, Google Ads and TikTok Ads."
+  principles:
+    items:
+      - {t: "Business before tools.", d: "The bottleneck first, then the technology."}
+      - {t: "A bridge between teams.", d: "Sales and finance become system requirements."}
+      - {t: "Self-taught.", d: "New tools adopted fast, and in production."}
+    alt: "How I work. Business before tools: the bottleneck first, then the technology. A bridge between teams: sales and finance become system requirements. Self-taught: new tools adopted fast, and in production."
+  activity:
+    label: CONTRIBUTIONS IN THE LAST 12 MONTHS
+    updated: UPDATED
+    alt_prefix: "Contribution calendar for the last 12 months, total of"
+  contact:
+    phrase1: No lead
+    phrase2: left unanswered.
+    note: Reach me on WhatsApp, LinkedIn or Instagram.
+    alt: "No lead left unanswered. Founder of Flunx."
+    links:
+      whatsapp: WhatsApp
+      linkedin: LinkedIn
+      instagram: Instagram
+      site: Flunx
+      cv: Résumé (PDF, Portuguese)
+      cv_es: Résumé (Spanish)
+    cv_dark: dark
+    cv_paper: paper
+  founder_of: Founder of
