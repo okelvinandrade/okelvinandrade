@@ -102,7 +102,7 @@ def activity_svg(L: dict, t: dict, stats: dict) -> Canvas:
 
     nw = c.text(str(stats["total"]), 0, 34, mono(30, W_MED, -0.05), t["green_text"])
     c.text(L["label"], nw + 14, 32, mono(10.5, W_REG, 0.2, upper=True), t["text3"])
-    c.text(f"{L['updated']} {stats['updated']}", WIDTH, 32, mono(10.5, W_REG, 0.2, upper=True), t["text3"], anchor="end")
+    c.text(f"{stats['updated']}", WIDTH, 32, mono(10.5, W_REG, 0.2, upper=True), t["text3"], anchor="end")
 
     x0 = 0
     y0 = 58

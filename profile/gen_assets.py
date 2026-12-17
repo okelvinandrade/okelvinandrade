@@ -34,25 +34,25 @@ LANGS = ("pt", "en")
 def header(d: dict, t: dict) -> Canvas:
     h = d["header"]
     lede_st = sans(14.5)
-    lede_lines = tp.wrap(h["lede"], lede_st, 470)
-    H = 252 + 22 * len(lede_lines) + 34
+    lede_lines = tp.wrap(h["lede"], lede_st, WIDTH - 2 * PAD)
+    H = 236 + 22 * len(lede_lines) + 30
     c = Canvas(WIDTH, H, t, title=h["alt"])
     c.card_bg()
-    c.x_mark(560, -150, 500)
+    c.x_mark(WIDTH - 250, -120, 360)
 
     # eyebrow: NOME / POSICAO
     st = mono(11, W_REG, 0.24, upper=True)
     x = PAD
-    x += c.text(h["eyebrow_name"], x, 62, mono(11, W_MED, 0.24, upper=True), t["text"]) + 16
-    x += c.text("/", x, 62, st, t["text3"]) + 16
-    c.text(h["eyebrow_rest"], x, 62, st, t["text3"])
+    x += c.text(h["eyebrow_name"], x, 56, mono(11, W_MED, 0.24, upper=True), t["text"]) + 16
+    x += c.text("/", x, 56, st, t["text3"]) + 16
+    c.text(h["eyebrow_rest"], x, 56, st, t["text3"])
 
     # titulo
-    big = sans(SIZE["h1"], W_XBOLD, -0.04)
-    c.text(h["line1"], PAD, 150, big, t["text"])
-    c.text(h["line2"], PAD, 206, big, t["green_text"])
+    big = sans(40, W_XBOLD, -0.04)
+    c.text(h["line1"], PAD, 140, big, t["text"])
+    c.text(h["line2"], PAD, 188, big, t["green_text"])
 
-    y = 252
+    y = 236
     for ln in lede_lines:
         c.text(ln, PAD, y, lede_st, t["text2"])
         y += 22
@@ -62,19 +62,20 @@ def header(d: dict, t: dict) -> Canvas:
 
 def facts(d: dict, t: dict) -> Canvas:
     f = d["facts"]
-    H = 128
+    colw = WIDTH / 3
+    nlines = max(len(tp.wrap(it["label"], sans(12.5), colw - 48)) for it in f["items"])
+    H = 88 + 17 * nlines + 16
     c = Canvas(WIDTH, H, t, title=f["alt"])
     c.line(0, 0.5, WIDTH, 0.5)
     c.line(0, H - 0.5, WIDTH, H - 0.5)
-    colw = WIDTH / 3
     for i, it in enumerate(f["items"]):
-        x = i * colw + (0 if i == 0 else 28)
+        x = i * colw + (0 if i == 0 else 22)
         if i:
             c.line(i * colw, 0, i * colw, H)
         color = t["green_text"] if it.get("accent") else t["text"]
         w = c.text(it["n"], x, 62, mono(40, W_MED, -0.05), color)
         c.text(it["unit"], x + w + 8, 62, mono(13, W_REG), t["text3"])
-        c.paragraph(it["label"], x, 88, sans(12.5), t["text2"], colw - 56 - (0 if i else 0), 17)
+        c.paragraph(it["label"], x, 88, sans(12.5), t["text2"], colw - 48, 17)
     return c
 
 
@@ -89,58 +90,69 @@ def section_title(d: dict, t: dict, key: str, index: str) -> Canvas:
     return c
 
 
+PRODUCT_W = WIDTH // 2 - 10   # largura do cartao (cada SVG tem +10 de margem a direita)
+PRODUCT_PAD = 24
+
+
 def product_height(d: dict) -> int:
     """Altura unica para todos os cartoes (maior numero de linhas do texto)."""
-    lines = max(len(tp.wrap(p["text"], sans(13), 440 - 56)) for p in d["products"])
-    return 106 + 20 * (lines - 1) + 34 + 26
+    lines = max(len(tp.wrap(p["text"], sans(13), PRODUCT_W - 2 * PRODUCT_PAD)) for p in d["products"])
+    return 98 + 20 * (lines - 1) + 34 + 24
 
 
-def product_card(d: dict, t: dict, p: dict) -> Canvas:
+def product_card(d: dict, t: dict, p: dict, right: bool = False) -> Canvas:
     CH = product_height(d)
-    W, H, CW = 450, CH + 12, 440
+    W, H, CW = WIDTH // 2, CH + 12, PRODUCT_W
     c = Canvas(W, H, t, title=f'{p["name"]}: {p["text"]}')
     c.card_bg(glow=False, flat=True, w=CW, h=CH)
-    pad = 28
-    c.text(p["tag"], pad, 46, mono(9.5, W_REG, 0.2, upper=True), t["text3"])
-    c.text(p["name"], pad, 78, sans(21, W_BOLD, -0.025), t["text"])
-    c.paragraph(p["text"], pad, 106, sans(13), t["text2"], CW - 2 * pad, 20)
+    pad = PRODUCT_PAD
+    c.text(p["tag"], pad, 40, mono(9.5, W_REG, 0.2, upper=True), t["text3"])
+    c.text(p["name"], pad, 70, sans(20, W_BOLD, -0.025), t["text"])
+    c.paragraph(p["text"], pad, 98, sans(13), t["text2"], CW - 2 * pad, 20)
     cta_color = t["green_text"] if p.get("url") else t["text3"]
     label = p["cta"] + ("  →" if p.get("url") else "")
-    c.text(label, pad, CH - 26, mono(11, W_MED, 0.06), cta_color)
+    c.text(label, pad, CH - 24, mono(11, W_MED, 0.06), cta_color)
     c.card_border()
+    if right:  # cartao da direita encosta na borda direita; a folga fica entre os dois
+        c.body = ['<g transform="translate(10 0)">'] + c.body + ["</g>"]
     return c
 
 
 def registro(d: dict, t: dict) -> Canvas:
     r = d["registro"]
-    H = 410
+    colw = (WIDTH - 2 * PAD - 2 * 20) / 3
+    note = mono(12.5, W_REG)
+    note_b = mono(12.5, W_MED)
+
+    def nlines(n):
+        return (len(tp.wrap(n["dim"], note, colw)) if n["dim"] else 0) + (len(tp.wrap(n["bright"], note_b, colw)) if n["bright"] else 0)
+
+    H = 358 + 19 * max(nlines(n) for n in r["notes"]) + 20
     c = Canvas(WIDTH, H, t, title=r["alt"])
     c.card_bg()
 
-    c.text(r["head"], PAD, 56, mono(11, W_MED, 0.24, upper=True), t["text"])
-    c.text(r["badge"], WIDTH - PAD, 56, mono(11, W_REG, 0.24, upper=True), t["text3"], anchor="end")
+    c.text(r["head"], PAD, 52, mono(11, W_MED, 0.24, upper=True), t["text"])
+    c.text(r["badge"], WIDTH - PAD, 52, mono(11, W_REG, 0.24, upper=True), t["text3"], anchor="end")
 
-    c.text(r["title"], PAD, 108, sans(24, W_MED, -0.02), t["text"])
-    c.text(r["subtitle"], PAD, 138, sans(20, W_REG, -0.015), t["text3"])
+    c.text(r["title"], PAD, 102, sans(22, W_MED, -0.02), t["text"])
+    c.text(r["subtitle"], PAD, 130, sans(18, W_REG, -0.015), t["text3"])
 
-    big = mono(88, W_REG, -0.04)
-    c.text(r["lead_label"], PAD, 196, mono(11, W_REG, 0.24, upper=True), t["text3"])
-    c.text(r["time"], PAD, 292, big, t["text"])
-    x2 = PAD + 330
-    c.circle(x2 + 3.5, 192, 3.5, t["green"])
-    c.text(r["reply_label"], x2 + 16, 196, mono(11, W_REG, 0.24, upper=True), t["green_text"])
-    c.text(r["time"], x2, 292, big, t["green_text"])
+    big = mono(72, W_REG, -0.04)
+    c.text(r["lead_label"], PAD, 188, mono(11, W_REG, 0.24, upper=True), t["text3"])
+    c.text(r["time"], PAD, 262, big, t["text"])
+    x2 = PAD + 270
+    c.circle(x2 + 3.5, 184, 3.5, t["green"])
+    c.text(r["reply_label"], x2 + 16, 188, mono(11, W_REG, 0.24, upper=True), t["green_text"])
+    c.text(r["time"], x2, 262, big, t["green_text"])
 
-    c.line(PAD, 326, WIDTH - PAD, 326, t["line"])
-    colw = (WIDTH - 2 * PAD - 2 * 24) / 3
-    note = mono(12.5, W_REG)
+    c.line(PAD, 298, WIDTH - PAD, 298, t["line"])
     for i, n in enumerate(r["notes"]):
-        x = PAD + i * (colw + 24)
-        y = 358
+        x = PAD + i * (colw + 20)
+        y = 330
         if n["dim"]:
             y = c.paragraph(n["dim"], x, y, note, t["text2"], colw, 19)
         if n["bright"]:
-            y = c.paragraph(n["bright"], x, y, mono(12.5, W_MED), t["text"], colw, 19)
+            y = c.paragraph(n["bright"], x, y, note_b, t["text"], colw, 19)
     c.card_border()
     return c
 
@@ -148,19 +160,25 @@ def registro(d: dict, t: dict) -> Canvas:
 def stack(d: dict, t: dict) -> Canvas:
     s = d["stack"]
     c = Canvas(WIDTH, 400, t, title=s["alt"])
-    gap = 28
-    colw = (WIDTH - 3 * gap) / 4
-    item = sans(12.5)
+    gap = 32
+    cols = 2
+    colw = (WIDTH - (cols - 1) * gap) / cols
+    item = sans(13)
+    row_y = 0
     bottom = 0
-    for i, g in enumerate(s["groups"]):
-        x = i * (colw + gap)
-        c.text(g["title"], x, 18, sans(14, W_BOLD, -0.01), t["text"])
-        c.text(g["k"], x + colw, 18, mono(10, W_REG, 0.1), t["green_text"], anchor="end")
-        c.line(x, 30, x + colw, 30)
-        y = 54
-        for it in g["items"]:
-            y = c.paragraph(it, x, y, item, t["text2"], colw, 18) + 6
-        bottom = max(bottom, y)
+    for r0 in range(0, len(s["groups"]), cols):
+        row_bottom = 0
+        for ci, g in enumerate(s["groups"][r0 : r0 + cols]):
+            x = ci * (colw + gap)
+            c.text(g["title"], x, row_y + 18, sans(15, W_BOLD, -0.01), t["text"])
+            c.text(g["k"], x + colw, row_y + 18, mono(10, W_REG, 0.1), t["green_text"], anchor="end")
+            c.line(x, row_y + 30, x + colw, row_y + 30)
+            y = row_y + 54
+            for it in g["items"]:
+                y = c.paragraph(it, x, y, item, t["text2"], colw, 19) + 5
+            row_bottom = max(row_bottom, y)
+        row_y = row_bottom + 14
+        bottom = row_bottom
 
     y = bottom + 16
     c.text(s["tools_label"], 0, y, mono(9.5, W_REG, 0.24, upper=True), t["text3"])
@@ -182,7 +200,7 @@ def stack(d: dict, t: dict) -> Canvas:
 def principles(d: dict, t: dict) -> Canvas:
     p = d["principles"]
     c = Canvas(WIDTH, 110, t, title=p["alt"])
-    gap = 24
+    gap = 20
     colw = (WIDTH - 2 * gap) / 3
     bottom = 0
     for i, it in enumerate(p["items"]):
@@ -197,14 +215,14 @@ def principles(d: dict, t: dict) -> Canvas:
 
 def contact(d: dict, t: dict) -> Canvas:
     k = d["contact"]
-    H = 196
+    H = 184
     c = Canvas(WIDTH, H, t, title=k["alt"])
     c.card_bg()
-    c.x_mark(560, -40, 420)
+    c.x_mark(WIDTH - 300, -30, 380)
     big = sans(40, W_XBOLD, -0.035)
-    c.text(k["phrase1"], PAD, 84, big, t["text"])
-    c.text(k["phrase2"], PAD, 130, big, t["green_text"])
-    c.text(k["note"], PAD, 166, sans(13.5), t["text2"])
+    c.text(k["phrase1"], PAD, 76, big, t["text"])
+    c.text(k["phrase2"], PAD, 122, big, t["green_text"])
+    c.text(k["note"], PAD, 156, sans(13.5), t["text2"])
     c.card_border()
     return c
 
@@ -315,8 +333,8 @@ def main() -> None:
                 jobs[f"title-{key}"] = section_title(d, theme, key, f"{n:02d}")
             if "activity" not in order:
                 (out_dir / "title-activity.svg").unlink(missing_ok=True)
-            for p in d["products"]:
-                jobs[f"product-{p['id']}"] = product_card(d, theme, p)
+            for n, p in enumerate(d["products"]):
+                jobs[f"product-{p['id']}"] = product_card(d, theme, p, right=n % 2 == 1)
             for name, canvas in jobs.items():
                 (out_dir / f"{name}.svg").write_text(canvas.svg(), encoding="utf-8")
                 written += 1

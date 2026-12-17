@@ -12,9 +12,9 @@ FONT_DIR = ROOT / "fonts"
 FONT_INTER = FONT_DIR / "Inter.ttf"
 FONT_MONO = FONT_DIR / "JetBrainsMono.ttf"
 
-WIDTH = 900          # largura base dos blocos (GitHub escala via width="100%")
+WIDTH = 720          # largura base: ~ coluna do README no desktop, o texto escala menos no celular
 RADIUS = 14          # raio dos cartoes
-PAD = 44             # respiro interno
+PAD = 36             # respiro interno
 
 # Verde da marca (igual nos dois temas, so o verde de TEXTO muda no papel)
 GREEN = "#0BAA84"
