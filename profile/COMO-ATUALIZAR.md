@@ -4,7 +4,7 @@ Tudo que aparece no perfil e gerado por script. Nao edite os SVGs nem os READMEs
 
 | Quero mudar            | Edite                                  |
 | ---------------------- | -------------------------------------- |
-| Textos, produtos, links | `profile/data.yml` (PT e EN)           |
+| Textos, produtos, links | `profile/data.yml` (PT, EN e ES de Espana) |
 | Cores, fontes, medidas  | `profile/theme.py`                     |
 | Layout de um bloco      | `profile/gen_assets.py`                |
 | Calendario de atividade | `profile/gen_stats.py`                 |

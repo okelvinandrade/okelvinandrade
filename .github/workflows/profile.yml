@@ -50,7 +50,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A README.md README.en.md profile
+          git add -A README.md README.en.md README.es.md profile
           if git diff --cached --quiet; then
             echo "Nada mudou."
           else

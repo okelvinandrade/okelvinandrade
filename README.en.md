@@ -1,4 +1,4 @@
-<sub>Versão em português: [README.md](README.md)</sub>
+<sub>Português: [README.md](README.md) · Español: [README.es.md](README.es.md)</sub>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/en/dark/header.svg"><img alt="Kelvin Andrade, AI for customer service and sales. Machine speed. Human service. I put artificial intelligence to work inside companies so that no customer goes unanswered. Answers, sells, schedules and follows up." src="profile/en/light/header.svg" width="100%"></picture>
 
@@ -20,4 +20,4 @@
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/en/dark/title-contact.svg"><img alt="Contact" src="profile/en/light/title-contact.svg" width="100%"></picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/en/dark/contact.svg"><img alt="No lead left unanswered. Founder of Flunx." src="profile/en/light/contact.svg" width="100%"></picture>
 
-[WhatsApp](https://wa.me/5562999302422)&nbsp;&nbsp;·&nbsp;&nbsp;[LinkedIn](https://www.linkedin.com/in/okelvinandrade)&nbsp;&nbsp;·&nbsp;&nbsp;[Instagram](https://www.instagram.com/okelvinandrade)&nbsp;&nbsp;·&nbsp;&nbsp;[Flunx](https://flunx.com.br)&nbsp;&nbsp;·&nbsp;&nbsp;[Résumé (PDF, Portuguese)](cv/kelvin-andrade-curriculo-papel.pdf)
+[WhatsApp](https://wa.flunx.com.br)&nbsp;&nbsp;·&nbsp;&nbsp;[LinkedIn](https://www.linkedin.com/in/okelvinandrade)&nbsp;&nbsp;·&nbsp;&nbsp;[Instagram](https://www.instagram.com/okelvinandrade)&nbsp;&nbsp;·&nbsp;&nbsp;[Flunx](https://flunx.com.br)&nbsp;&nbsp;·&nbsp;&nbsp;[Résumé (PDF, Portuguese)](cv/kelvin-andrade-curriculo-papel.pdf)

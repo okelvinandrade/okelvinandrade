@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Gera os SVGs do perfil (PT/EN x claro/escuro) e os READMEs.
+"""Gera os SVGs do perfil (PT/EN/ES x claro/escuro) e os READMEs.
 
     python profile/gen_assets.py
 
 Entrada : profile/data.yml, profile/theme.py, profile/stats.json (opcional)
-Saida   : profile/{pt,en}/{dark,light}/*.svg, README.md, README.en.md
+Saida   : profile/{pt,en,es}/{dark,light}/*.svg, README.md, README.en.md, README.es.md
 """
 
 from __future__ import annotations
@@ -26,7 +26,7 @@ from theme import (  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent
 REPO = ROOT.parent
-LANGS = ("pt", "en")
+LANGS = ("pt", "en", "es")
 
 
 # --------------------------------------------------------------------------
@@ -424,7 +424,7 @@ def build_readme(lang: str, d: dict, links: dict, activity: dict | None, min_act
     out.append(pic(lang, "contact", alt_for(L["contact"]["alt"])) + "\n")
 
     c = L["contact"]
-    cv_primary = links["cv_pt_paper"]
+    cv_primary = links["cv_es_paper"] if lang == "es" else links["cv_pt_paper"]
     row = [
         f"[{c['links']['whatsapp']}]({links['whatsapp']})",
         f"[{c['links']['linkedin']}]({links['linkedin']})",
@@ -462,10 +462,10 @@ def main() -> None:
                 (out_dir / f"{name}.svg").write_text(canvas.svg(), encoding="utf-8")
                 written += 1
 
-    for lang, fname in (("pt", "README.md"), ("en", "README.en.md")):
+    for lang, fname in (("pt", "README.md"), ("en", "README.en.md"), ("es", "README.es.md")):
         md = build_readme(lang, data, data["links"], activity, data["show_activity_min"])
         (REPO / fname).write_text(md, encoding="utf-8")
-    print(f"{written} SVGs + 2 READMEs gerados")
+    print(f"{written} SVGs + 3 READMEs gerados")
 
 
 if __name__ == "__main__":
