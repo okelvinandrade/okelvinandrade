@@ -18,7 +18,7 @@
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/es/dark/principles.svg"><img alt="Cómo trabajo. El negocio antes de la herramienta: primero el cuello de botella, después la tecnología. Puente entre áreas: comercial y finanzas se convierten en requisito de sistema. Autodidacta: herramienta nueva adoptada rápido, y en producción." src="profile/es/light/principles.svg" width="100%"></picture>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/es/dark/title-activity.svg"><img alt="Actividad" src="profile/es/light/title-activity.svg" width="100%"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/es/dark/activity.svg"><img alt="Calendario de contribuciones de los últimos 12 meses, total de 1415." src="profile/es/light/activity.svg" width="100%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/es/dark/activity.svg"><img alt="Calendario de contribuciones de los últimos 12 meses, total de 1417." src="profile/es/light/activity.svg" width="100%"></picture>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/es/dark/title-contact.svg"><img alt="Contacto" src="profile/es/light/title-contact.svg" width="100%"></picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/es/dark/contact.svg"><img alt="Ningún lead sin respuesta. Fundador de Flunx." src="profile/es/light/contact.svg" width="100%"></picture>

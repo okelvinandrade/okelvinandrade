@@ -18,7 +18,7 @@
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/en/dark/principles.svg"><img alt="How I work. Business before tools: the bottleneck first, then the technology. A bridge between teams: sales and finance become system requirements. Self-taught: new tools adopted fast, and in production." src="profile/en/light/principles.svg" width="100%"></picture>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/en/dark/title-activity.svg"><img alt="Activity" src="profile/en/light/title-activity.svg" width="100%"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/en/dark/activity.svg"><img alt="Contribution calendar for the last 12 months, total of 1415." src="profile/en/light/activity.svg" width="100%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/en/dark/activity.svg"><img alt="Contribution calendar for the last 12 months, total of 1417." src="profile/en/light/activity.svg" width="100%"></picture>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/en/dark/title-contact.svg"><img alt="Contact" src="profile/en/light/title-contact.svg" width="100%"></picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/en/dark/contact.svg"><img alt="No lead left unanswered. Founder of Flunx." src="profile/en/light/contact.svg" width="100%"></picture>
