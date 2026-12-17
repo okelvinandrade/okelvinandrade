@@ -1,6 +1,6 @@
 <sub>English version: [README.en.md](README.en.md)</sub>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/pt/dark/header.svg"><img alt="Kelvin Andrade, IA no atendimento e nas vendas. Velocidade de máquina. Atendimento humanizado. Implemento inteligência artificial nas empresas para que nenhum cliente fique sem resposta." src="profile/pt/light/header.svg" width="100%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/pt/dark/header.svg"><img alt="Kelvin Andrade, IA no atendimento e nas vendas. Velocidade de máquina. Atendimento humanizado. Implemento inteligência artificial nas empresas para que nenhum cliente fique sem resposta. Atende, vende, agenda e faz follow-up." src="profile/pt/light/header.svg" width="100%"></picture>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/pt/dark/facts.svg"><img alt="7 anos em marketing digital, 5 anos em vendas consultivas, 2 empresas: Flunx como fundador e Luuvi Tecnologia como sócio." src="profile/pt/light/facts.svg" width="100%"></picture>
 

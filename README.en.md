@@ -1,6 +1,6 @@
 <sub>Versão em português: [README.md](README.md)</sub>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/en/dark/header.svg"><img alt="Kelvin Andrade, AI for customer service and sales. Machine speed. Human service. I put artificial intelligence to work inside companies so that no customer goes unanswered." src="profile/en/light/header.svg" width="100%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/en/dark/header.svg"><img alt="Kelvin Andrade, AI for customer service and sales. Machine speed. Human service. I put artificial intelligence to work inside companies so that no customer goes unanswered. Answers, sells, schedules and follows up." src="profile/en/light/header.svg" width="100%"></picture>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/en/dark/facts.svg"><img alt="7 years in digital marketing, 5 years in consultative sales, 2 companies: Flunx as founder and Luuvi Tecnologia as partner." src="profile/en/light/facts.svg" width="100%"></picture>
 

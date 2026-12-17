@@ -60,3 +60,18 @@ SIZE = {"micro": 9.5, "label": 11, "small": 12.5, "body": 14.5, "h3": 18, "h2": 
 
 # Pesos
 W_REG, W_MED, W_BOLD, W_XBOLD = 400, 500, 700, 800
+
+# ---- Motion -----------------------------------------------------------------
+# Marca: "velocidade de maquina" (entradas secas e rapidas) + "atendimento
+# humanizado" (respiracao lenta). Toda animacao so roda em
+# `prefers-reduced-motion: no-preference`; sem isso o SVG fica estatico.
+EASE_OUT = "cubic-bezier(.16,1,.3,1)"
+EASE_IO = "ease-in-out"
+DUR_FAST = 0.5          # s, entradas
+STAGGER = 0.12          # s, intervalo entre elementos de uma entrada
+LOOP_BREATHE = 6.0      # s, brilho do header
+LOOP_VERB = 2.4         # s, cada verbo rotativo
+LOOP_REGISTRO = 9.0     # s, ciclo do Registro 001
+LOOP_CARD = 8.0         # s, linha de luz dos cards
+LOOP_SHIMMER = 7.0      # s, brilho no X do contato
+LOOP_WAVE = 6.0         # s, onda do calendario

@@ -18,9 +18,10 @@ import yaml
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import textpath as tp  # noqa: E402
-from svgkit import Canvas, mono, sans  # noqa: E402
+from svgkit import Canvas, anim, kf, mono, sans  # noqa: E402
 from theme import (  # noqa: E402
-    PAD, SIZE, THEMES, W_BOLD, W_MED, W_REG, W_XBOLD, WIDTH,
+    DUR_FAST, EASE_IO, EASE_OUT, LOOP_BREATHE, LOOP_CARD, LOOP_REGISTRO, LOOP_SHIMMER, LOOP_VERB,
+    PAD, SIZE, STAGGER, THEMES, W_BOLD, W_MED, W_REG, W_XBOLD, WIDTH,
 )
 
 ROOT = Path(__file__).resolve().parent
@@ -35,7 +36,7 @@ def header(d: dict, t: dict) -> Canvas:
     h = d["header"]
     lede_st = sans(14.5)
     lede_lines = tp.wrap(h["lede"], lede_st, WIDTH - 2 * PAD)
-    H = 236 + 22 * len(lede_lines) + 30
+    H = 262 + 22 * len(lede_lines) + 30
     c = Canvas(WIDTH, H, t, title=h["alt"])
     c.card_bg()
     c.x_mark(WIDTH - 250, -120, 360)
@@ -43,20 +44,63 @@ def header(d: dict, t: dict) -> Canvas:
     # eyebrow: NOME / POSICAO
     st = mono(11, W_REG, 0.24, upper=True)
     x = PAD
+    ey = []
+    c.open_g("ey")
     x += c.text(h["eyebrow_name"], x, 56, mono(11, W_MED, 0.24, upper=True), t["text"]) + 16
     x += c.text("/", x, 56, st, t["text3"]) + 16
     c.text(h["eyebrow_rest"], x, 56, st, t["text3"])
+    c.close_g()
 
     # titulo
     big = sans(40, W_XBOLD, -0.04)
-    c.text(h["line1"], PAD, 140, big, t["text"])
-    c.text(h["line2"], PAD, 188, big, t["green_text"])
+    c.text(h["line1"], PAD, 140, big, t["text"], cls="t1")
+    c.text(h["line2"], PAD, 188, big, t["green_text"], cls="t2")
 
-    y = 236
+    # verbo rotativo. Sem motion (ou reduced-motion): linha estatica com todos.
+    verbs = h["verbs"]
+    vst = mono(12, W_MED, 0.2, upper=True)
+    c.open_g("vd")
+    c.circle(PAD + 3.5, 218.5, 3.5, t["green"], extra=' class="vdot"')
+    c.text(" · ".join(verbs), PAD + 20, 222, vst, t["text2"], cls="vs")
+    for i, v in enumerate(verbs):
+        c.text(v, PAD + 20, 222, vst, t["text"], cls=f"vr v{i}")
+    c.close_g()
+
+    y = 262
+    c.open_g("le")
     for ln in lede_lines:
         c.text(ln, PAD, y, lede_st, t["text2"])
         y += 22
+    c.close_g()
     c.card_border()
+
+    # ---- motion ----
+    n = len(verbs)
+    cycle = LOOP_VERB * n
+    vis = 100 / n                      # % do ciclo em que cada verbo aparece
+    c.base(".vr{display:none}")
+    css = [
+        kf("xin", "from{opacity:0;transform:translate(140px,-90px)}"),
+        anim(".xb", "xin", 0.9),
+        anim(".xf", "xin", 0.9, STAGGER),
+        kf("br", "0%,100%{opacity:.7}50%{opacity:1}"),
+        anim(".glow", "br", LOOP_BREATHE, ease=EASE_IO, loop=True, fill="none"),
+        kf("up", "from{opacity:0;transform:translateY(14px)}"),
+        anim(".ey", "up", DUR_FAST, 0.0),
+        anim(".t1", "up", 0.6, 0.1),
+        anim(".t2", "up", 0.6, 0.1 + 2 * STAGGER),
+        anim(".vd", "up", DUR_FAST, 0.7),
+        anim(".le", "up", DUR_FAST, 0.85),
+        ".vs{display:none}.vr{display:inline;opacity:0}",
+        kf("vb", f"0%{{opacity:0;transform:translateY(8px)}}{vis * 0.08:.2f}%{{opacity:1;transform:none}}"
+                 f"{vis * 0.88:.2f}%{{opacity:1;transform:none}}{vis:.2f}%,100%{{opacity:0;transform:translateY(-8px)}}"),
+        kf("pl", "0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.7);opacity:.55}"),
+        ".vdot{transform-box:fill-box;transform-origin:center}",
+        anim(".vdot", "pl", LOOP_BREATHE / 3, ease=EASE_IO, loop=True, fill="none"),
+    ]
+    for i in range(n):
+        css.append(anim(f".v{i}", "vb", cycle, 1.0 + i * LOOP_VERB, ease="ease-out", loop=True, fill="none"))
+    c.motion("".join(css))
     return c
 
 
@@ -68,14 +112,38 @@ def facts(d: dict, t: dict) -> Canvas:
     c = Canvas(WIDTH, H, t, title=f["alt"])
     c.line(0, 0.5, WIDTH, 0.5)
     c.line(0, H - 0.5, WIDTH, H - 0.5)
+    css = [kf("up", "from{opacity:0;transform:translateY(10px)}"), kf("on", "0%,100%{opacity:1}"), kf("ap", "from{opacity:0}")]
+    num = mono(40, W_MED, -0.05)
+    step = 0.09
     for i, it in enumerate(f["items"]):
         x = i * colw + (0 if i == 0 else 22)
         if i:
             c.line(i * colw, 0, i * colw, H)
         color = t["green_text"] if it.get("accent") else t["text"]
-        w = c.text(it["n"], x, 62, mono(40, W_MED, -0.05), color)
-        c.text(it["unit"], x + w + 8, 62, mono(13, W_REG), t["text3"])
+        t0 = 0.6 + i * 0.15                      # inicio da contagem desta coluna
+        if it["n"].isdigit() and len(it["n"]) == 1:
+            # contador: um glifo por valor (0..n) na mesma posicao, acendendo em sequencia
+            n = int(it["n"])
+            for k in range(n + 1):
+                c.text(str(k), x, 62, num, color, cls=f"c{i}k{k}")
+                sel = f".c{i}k{k}"
+                if k < n:
+                    c.base(f"{sel}{{opacity:0}}")   # fallback estatico: so o valor final aparece
+                    css.append(anim(sel, "on", step, t0 + k * step, ease="steps(1,end)", fill="none"))
+                else:
+                    css.append(anim(sel, "ap", 0.01, t0 + k * step, ease="steps(1,end)"))
+            w = tp.measure(it["n"], num)
+            t_end = t0 + n * step
+        else:
+            w = c.text(it["n"], x, 62, num, color)
+            t_end = t0
+        c.text(it["unit"], x + w + 8, 62, mono(13, W_REG), t["text3"], cls=f"un{i}")
+        css.append(anim(f".un{i}", "up", DUR_FAST, t_end + 0.05))
+        c.open_g(f"lb{i}")
         c.paragraph(it["label"], x, 88, sans(12.5), t["text2"], colw - 48, 17)
+        c.close_g()
+        css.append(anim(f".lb{i}", "up", DUR_FAST, t0))
+    c.motion("".join(css))
     return c
 
 
@@ -100,7 +168,7 @@ def product_height(d: dict) -> int:
     return 98 + 20 * (lines - 1) + 34 + 24
 
 
-def product_card(d: dict, t: dict, p: dict, right: bool = False) -> Canvas:
+def product_card(d: dict, t: dict, p: dict, right: bool = False, idx: int = 0) -> Canvas:
     CH = product_height(d)
     W, H, CW = WIDTH // 2, CH + 12, PRODUCT_W
     c = Canvas(W, H, t, title=f'{p["name"]}: {p["text"]}')
@@ -113,6 +181,19 @@ def product_card(d: dict, t: dict, p: dict, right: bool = False) -> Canvas:
     label = p["cta"] + ("  →" if p.get("url") else "")
     c.text(label, pad, CH - 24, mono(11, W_MED, 0.06), cta_color)
     c.card_border()
+    # linha de luz que percorre a borda superior (ambiente; defasada entre cards)
+    c.defs.append(
+        '<linearGradient id="sw" x1="0" x2="1">'
+        f'<stop offset="0" stop-color="{t["green"]}" stop-opacity="0"/><stop offset=".5" stop-color="{t["green"]}"/>'
+        f'<stop offset="1" stop-color="{t["green"]}" stop-opacity="0"/></linearGradient>'
+    )
+    c.add(f'<g clip-path="url(#card)"><rect class="sw" x="0" y="0" width="110" height="2" fill="url(#sw)"/></g>')
+    c.base(".sw{opacity:0}")
+    end = f"translateX({CW}px)"
+    c.motion(
+        kf("sw", f"0%{{transform:translateX(-110px);opacity:0}}4%{{opacity:1}}28%{{transform:{end};opacity:1}}32%,100%{{transform:{end};opacity:0}}")
+        + anim(".sw", "sw", LOOP_CARD, idx * 2.0, ease="ease-in-out", loop=True, fill="none")
+    )
     if right:  # cartao da direita encosta na borda direita; a folga fica entre os dois
         c.body = ['<g transform="translate(10 0)">'] + c.body + ["</g>"]
     return c
@@ -138,22 +219,50 @@ def registro(d: dict, t: dict) -> Canvas:
     c.text(r["subtitle"], PAD, 130, sans(18, W_REG, -0.015), t["text3"])
 
     big = mono(72, W_REG, -0.04)
+    c.open_g("rl")
     c.text(r["lead_label"], PAD, 188, mono(11, W_REG, 0.24, upper=True), t["text3"])
     c.text(r["time"], PAD, 262, big, t["text"])
+    c.close_g()
     x2 = PAD + 270
-    c.circle(x2 + 3.5, 184, 3.5, t["green"])
+    c.open_g("rr")
+    c.circle(x2 + 3.5, 184, 3.5, t["green"], extra=' class="rd"')
     c.text(r["reply_label"], x2 + 16, 188, mono(11, W_REG, 0.24, upper=True), t["green_text"])
     c.text(r["time"], x2, 262, big, t["green_text"])
+    c.close_g()
 
     c.line(PAD, 298, WIDTH - PAD, 298, t["line"])
     for i, n in enumerate(r["notes"]):
         x = PAD + i * (colw + 20)
         y = 330
+        c.open_g(f"rn{i}")
         if n["dim"]:
             y = c.paragraph(n["dim"], x, y, note, t["text2"], colw, 19)
         if n["bright"]:
             y = c.paragraph(n["bright"], x, y, note_b, t["text"], colw, 19)
+        c.close_g()
     c.card_border()
+
+    # ---- motion: ciclo de LOOP_REGISTRO s --------------------------------
+    # 0.3 s: lead e resposta entram NO MESMO FRAME (a historia do produto),
+    # ponto verde faz flash; notas entram em sequencia; leitura; fade; reinicia.
+    T = LOOP_REGISTRO
+    p = lambda sec: f"{sec / T * 100:.2f}%"
+    t_in, t_out0, t_out1 = 0.3, 7.6, 8.2
+    hid = "opacity:0;transform:translateY(8px)"
+    vis = "opacity:1;transform:none"
+
+    def seq(t_start: float) -> str:
+        return (f"0%,{p(t_start)}{{{hid}}}{p(t_start + 0.25)}{{{vis}}}"
+                f"{p(t_out0)}{{opacity:1;transform:none}}{p(t_out1)},100%{{opacity:0}}")
+
+    css = [kf("ra", seq(t_in)), anim(".rl,.rr", "ra", T, ease=EASE_OUT, loop=True, fill="none")]
+    for i in range(len(r["notes"])):
+        css.append(kf(f"rn{i}", seq(1.2 + 0.35 * i)))
+        css.append(anim(f".rn{i}", f"rn{i}", T, ease=EASE_OUT, loop=True, fill="none"))
+    css.append(kf("rf", f"0%,{p(t_in)}{{transform:scale(1)}}{p(t_in + 0.2)}{{transform:scale(2.3);opacity:.55}}{p(t_in + 0.9)},100%{{transform:scale(1);opacity:1}}"))
+    css.append(".rd{transform-box:fill-box;transform-origin:center}")
+    css.append(anim(".rd", "rf", T, ease=EASE_OUT, loop=True, fill="none"))
+    c.motion("".join(css))
     return c
 
 
@@ -224,6 +333,20 @@ def contact(d: dict, t: dict) -> Canvas:
     c.text(k["phrase2"], PAD, 122, big, t["green_text"])
     c.text(k["note"], PAD, 156, sans(13.5), t["text2"])
     c.card_border()
+
+    # brilho que atravessa o X (ambiente), recortado na silhueta do simbolo
+    c.x_clip("xc", WIDTH - 300, -30, 380)
+    c.defs.append(
+        '<linearGradient id="shm" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/>'
+        '<stop offset=".5" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>'
+    )
+    c.add(f'<g clip-path="url(#xc)"><rect class="sh" x="{WIDTH - 330}" y="-60" width="80" height="300" fill="url(#shm)"/></g>')
+    c.base(".sh{opacity:0}")
+    a, b = "translateX(-40px) skewX(-20deg)", "translateX(400px) skewX(-20deg)"
+    c.motion(
+        kf("sh", f"0%{{transform:{a};opacity:0}}6%{{opacity:1}}26%{{transform:{b};opacity:1}}30%,100%{{transform:{b};opacity:0}}")
+        + anim(".sh", "sh", LOOP_SHIMMER, 1.5, ease="ease-in-out", loop=True, fill="none")
+    )
     return c
 
 
@@ -334,7 +457,7 @@ def main() -> None:
             if "activity" not in order:
                 (out_dir / "title-activity.svg").unlink(missing_ok=True)
             for n, p in enumerate(d["products"]):
-                jobs[f"product-{p['id']}"] = product_card(d, theme, p, right=n % 2 == 1)
+                jobs[f"product-{p['id']}"] = product_card(d, theme, p, right=n % 2 == 1, idx=n)
             for name, canvas in jobs.items():
                 (out_dir / f"{name}.svg").write_text(canvas.svg(), encoding="utf-8")
                 written += 1

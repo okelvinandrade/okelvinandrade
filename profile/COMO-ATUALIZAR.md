@@ -37,3 +37,21 @@ So aparece quando o total de contribuicoes dos ultimos 12 meses passar de
 
 Inter e JetBrains Mono (licenca OFL, ver `profile/fonts/`). O texto dos SVGs e convertido
 em contornos, por isso cada imagem tem `alt` no README.
+
+## Motion
+
+Animacoes sao CSS `@keyframes` dentro de cada SVG (tokens em `profile/theme.py`, helpers em
+`profile/svgkit.py`). Todas ficam dentro de `@media (prefers-reduced-motion: no-preference)`; com
+movimento reduzido o perfil e estatico (o verbo rotativo vira uma linha com todos os verbos).
+
+| Bloco     | Movimento                                                             |
+| --------- | --------------------------------------------------------------------- |
+| header    | X entra deslizando, titulo em fade-up, brilho respira, verbo rotativo |
+| facts     | numeros contam de 0 ate o valor                                       |
+| produtos  | linha de luz na borda superior (defasada entre cards)                 |
+| registro  | loop de 9 s: lead e resposta entram no mesmo frame, notas em sequencia |
+| contato   | brilho atravessa o X                                                  |
+| atividade | onda de opacidade coluna a coluna (so aparece com dados suficientes)  |
+
+Limite do formato: SVG em `<img>` anima ao carregar, nao ao rolar. Por isso o que fica abaixo da
+dobra e loop, nao entrada unica. O verbo rotativo mora em `header.verbs` no `data.yml`.

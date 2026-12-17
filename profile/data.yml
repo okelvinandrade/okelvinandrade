@@ -28,11 +28,12 @@ pt:
     eyebrow_rest: IA NO ATENDIMENTO E NAS VENDAS
     line1: Velocidade de máquina.
     line2: Atendimento humanizado.
+    verbs: [atende, vende, agenda, faz follow-up]
     lede: >-
       Implemento inteligência artificial nas empresas para que nenhum cliente
       fique sem resposta: atendimento, vendas, agendamento e follow-up no
       WhatsApp, 24 horas por dia, conectados à operação e aos números do negócio.
-    alt: "Kelvin Andrade, IA no atendimento e nas vendas. Velocidade de máquina. Atendimento humanizado. Implemento inteligência artificial nas empresas para que nenhum cliente fique sem resposta."
+    alt: "Kelvin Andrade, IA no atendimento e nas vendas. Velocidade de máquina. Atendimento humanizado. Implemento inteligência artificial nas empresas para que nenhum cliente fique sem resposta. Atende, vende, agenda e faz follow-up."
   facts:
     items:
       - {n: "7", unit: anos, label: "em marketing digital, tráfego pago e posicionamento de empresas"}
@@ -126,11 +127,12 @@ en:
     eyebrow_rest: AI FOR CUSTOMER SERVICE AND SALES
     line1: Machine speed.
     line2: Human service.
+    verbs: [answers, sells, schedules, follows up]
     lede: >-
       I put artificial intelligence to work inside companies so that no customer
       goes unanswered: support, sales, scheduling and follow-up on WhatsApp,
       24 hours a day, connected to the operation and to the numbers of the business.
-    alt: "Kelvin Andrade, AI for customer service and sales. Machine speed. Human service. I put artificial intelligence to work inside companies so that no customer goes unanswered."
+    alt: "Kelvin Andrade, AI for customer service and sales. Machine speed. Human service. I put artificial intelligence to work inside companies so that no customer goes unanswered. Answers, sells, schedules and follows up."
   facts:
     items:
       - {n: "7", unit: years, label: "in digital marketing, paid traffic and company positioning"}

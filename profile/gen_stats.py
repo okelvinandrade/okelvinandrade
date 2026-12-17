@@ -28,8 +28,8 @@ import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from svgkit import Canvas, mono, sans  # noqa: E402
-from theme import GREEN, THEMES, W_MED, W_REG, WIDTH  # noqa: E402
+from svgkit import Canvas, anim, kf, mono, sans  # noqa: E402
+from theme import EASE_IO, GREEN, LOOP_WAVE, THEMES, W_MED, W_REG, WIDTH  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent
 LOGIN = os.environ.get("PROFILE_LOGIN", "okelvinandrade")
@@ -107,8 +107,14 @@ def activity_svg(L: dict, t: dict, stats: dict) -> Canvas:
     x0 = 0
     y0 = 58
     for wi, wk in enumerate(weeks):
+        c.open_g("wk", f' style="animation-delay:{wi * 0.07:.2f}s"')   # onda coluna a coluna
         for di, n in enumerate(wk):
             c.rect(round(x0 + wi * (cell + gap), 2), round(y0 + di * (cell + gap), 2), cell, cell, fill=scale[level(n, mx)], rx=3)
+        c.close_g()
+    c.motion(
+        kf("wv", "0%,32%,100%{opacity:1}16%{opacity:.35}")
+        + anim(".wk", "wv", LOOP_WAVE, 0.0, ease=EASE_IO, loop=True, fill="none")
+    )
     return c
 
 
